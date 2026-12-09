@@ -21,7 +21,7 @@ class Database
         // Environment variables override local defaults.
         $this->host     = getenv('DB_HOST') ?: 'localhost';
         $this->port     = getenv('DB_PORT') ?: '5432';
-        $this->dbname   = getenv('DB_NAME') ?: 'greenledgerdb';
+        $this->dbname   = getenv('DB_NAME') ?: 'greenledger_db';
         $this->username = getenv('DB_USER') ?: 'postgres';
         $this->password = getenv('DB_PASSWORD') ?: '';
         $this->sslmode  = getenv('DB_SSLMODE') ?: 'prefer';

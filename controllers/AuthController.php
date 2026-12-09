@@ -38,16 +38,6 @@ class AuthController extends BaseController
                             null,
                             'Logged in.'
                         );
-                    } elseif ($account['role'] === 'student') {
-                        (new StaffActivity())->record(
-                            (int) $account['user_id'],
-                            (string) $account['full_name'],
-                            bin2hex(random_bytes(32)),
-                            'login',
-                            null,
-                            null,
-                            'Student logged in.'
-                        );
                     }
                     $_SESSION['user_id']   = $account['user_id'];
                     $_SESSION['full_name'] = $account['full_name'];
