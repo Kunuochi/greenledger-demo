@@ -100,6 +100,32 @@
         </div>
     </section>
 
+    <?php $studentLogins = isset($studentLogins) && is_array($studentLogins) ? $studentLogins : []; ?>
+    <section class="card card-body mb-3">
+        <h3 class="h5 mb-2">Student Login History</h3>
+        <p class="text-muted">Recent student sign-ins, with the newest shown first.</p>
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead>
+                    <tr><th>Login time</th><th>Student</th><th>Username</th></tr>
+                </thead>
+                <tbody>
+                    <?php if (!$studentLogins) : ?>
+                        <tr><td colspan="3" class="text-center text-muted">No student logins recorded yet.</td></tr>
+                    <?php else : ?>
+                        <?php foreach ($studentLogins as $login) : ?>
+                            <tr>
+                                <td class="text-nowrap"><?= e($login['login_at']) ?></td>
+                                <td><?= e($login['actor_name']) ?></td>
+                                <td><?= e($login['username']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <section class="card card-body mb-3">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
             <h3 class="h5 mb-2">Ground Staff Work</h3>

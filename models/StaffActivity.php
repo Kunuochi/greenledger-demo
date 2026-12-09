@@ -47,4 +47,18 @@ class StaffActivity extends Database
                 LIMIT 100";
         return $this->connect()->query($sql)->fetchAll();
     }
+
+    public function getStudentLogins(): array
+    {
+        $sql = "SELECT activity.actor_name, users.username,
+                       TO_CHAR(activity.occurred_at AT TIME ZONE 'Asia/Manila',
+                               'YYYY-MM-DD HH24:MI:SS') AS login_at
+                FROM staff_activity AS activity
+                INNER JOIN users ON users.user_id = activity.user_id
+                WHERE users.role = 'student'
+                  AND activity.event_type = 'login'
+                ORDER BY activity.occurred_at DESC, activity.activity_id DESC
+                LIMIT 100";
+        return $this->connect()->query($sql)->fetchAll();
+    }
 }

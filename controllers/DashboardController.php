@@ -13,6 +13,9 @@ class DashboardController extends BaseController
         $staffEvents = ($_SESSION['role'] ?? '') === 'admin'
             ? (new StaffActivity())->getRecent()
             : [];
+        $studentLogins = ($_SESSION['role'] ?? '') === 'admin'
+            ? (new StaffActivity())->getStudentLogins()
+            : [];
 
         $this->render('dashboard_view', [
             'plantList'       => (new Plant())->getOptions(),
@@ -20,6 +23,7 @@ class DashboardController extends BaseController
             'selectedPlantId' => $recent[0]['plant_id'] ?? 0,
             'staffActivity'   => $staffActivity,
             'staffEvents'     => $staffEvents,
+            'studentLogins'   => $studentLogins,
         ]);
     }
 
